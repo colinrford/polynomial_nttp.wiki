@@ -53,4 +53,5 @@ Hopefully this clears up the issue of finding the `.json` file. Now let's visit 
 
 ### Toolchain for `brew install llvm` and `brew install lld` 
 
+Full disclosure, __*unlike with the `cpp` files in this project, this `cmake` toolchain was created with the help of Google's AI Mode*__, i.e. vibe-coded with great thanks to the Google-bot.
 (to return)
