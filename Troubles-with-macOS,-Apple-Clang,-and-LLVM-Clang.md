@@ -1,7 +1,7 @@
 To be specific, on my personal machine I use Homebrew to install additional compilers (as well as `cmake`), rather than install from source like a good person ought to (\s). I imagine, however, that `llvm` (at least, `clang` and `lld`) built from source (on a `macOS` machine) may suffer some of the same issues I encountered. 
 
 Running a regular `cmake` command in a `build` directory will vary depending on your system and your `cmake` setup. For me, in order for `cmake` to find my Homebrew'd Clang *without* conflicting with Apple Clang, or Apple's `ld64` I ended up writing a toolchain file to deal with the pain. Once you get it right, though, building and rebuilding is a breeze. It will build with Apple's `ld64`, but using Homebrew'd 
-`lld` (or from-source) would be nice to have.
+`lld` (or from-source) is nice to have.
 
 ### Make sure `cmake` knows where to find `libc++.modules.json`
 Before getting to the toolchain file, this is a common problem I have encountered, which seems to be exclusive to Homebrew given the way it installs `llvm`: 
@@ -15,7 +15,7 @@ CMake Error in CMakeLists.txt:
     `libc++.modules.json` resource does not exist
 ```
 
-Of course it does, we just have to point `cmake` to where `libc++.modules.json` is located. Whether `cmake` is installed from source, via `brew`, or e.g. the bundled version that comes with CLion, this error is likely to arise when trying to use `clang` installed via `brew`. We are looking for a file called `Clang-CXX-CXXImportStd.cmake`.
+Of course it does, we just have to point `cmake` to where `libc++.modules.json` is located. Whether `cmake` is installed from source, via `brew`, or e.g. the bundled version that comes with CLion, this error is likely to arise when trying to use `clang` installed via `brew`. We are looking for a file called `Clang-CXX-CXXImportStd.cmake`. Minor warning, if performing this on an application such as CLion, please do so after dealing with `macOS` permissions... prematurely updating the `cmake` file in CLion (say, after one of those common updates) to find `libc++.modules.json` will cause `macOS` to dislike the corrupted, tampered application, and you will have to change it back and go through the permissions process to open the app... onward!
 
 1. Go to your `cmake` installation directory. Installed via `brew`, this is likely in
    * `/usr/local/opt/cmake` on Intel / x86_64 machines
@@ -49,7 +49,7 @@ Of course it does, we just have to point `cmake` to where `libc++.modules.json` 
     ```
 6. Clear `cmake` cache and rerun the command that landed us with the Cmake Error above, `libc++.modules.json resource does not exist` to see if this properly fixed the issue.
 
-Hopefully this clears up the issue of finding the `.json` file. Now let's visit the toolchain.
+Hopefully this clears up the issue of finding the `.json` file. Sadly, every time you update CLion, you will likely need to perform this same hack, for the time being (circa October 1, 2025). Now let's visit the toolchain.
 
 ### Toolchain for `brew install llvm` and `brew install lld` 
 
