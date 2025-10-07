@@ -5,8 +5,7 @@ Here I will review the implementation of the `division_prototype()` function, sh
 ## 1. Hindsight is 20/20
 A peek at the function signature
 ```cpp
-// R needs to be a field
-template<typename R = double,
+template<experimental::concepts::field_element_c_weak R = double,
          std::size_t M,
          polynomial_nttp<R, M> a_of_x,
          std::size_t N,
