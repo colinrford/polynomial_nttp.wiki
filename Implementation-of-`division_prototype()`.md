@@ -24,7 +24,7 @@ So, again, with division given by the Euclidean algorithm
   - forces a choice like adding the dividend and divisor as NTTPs (seen above)
 
 having made this choice, we can wrap the Euclidean algorithm inside an immediately-invoked lambda which we call `sizes_and_oversized_arrays_q_and_r`, a `constexpr` `std::pair` containing the degrees of `q` and `r` as well as `q` and `r` stored in temporary, oversized `std::array`s. With this `std::pair`, `sizes_and_oversized_arrays_q_and_r` 
-- we (the compiler) can create right-sized `std::array`s, since the degrees of `q` and `r` are known by the compiler by this point
+- we (the compiler) can create right-sized `std::array`s, since the degrees of `q` and `r` are known to the compiler by this point
 - we can feed the coefficients stored in the oversized `std::array`s into the right-sized ones
 - the compiler knows the sizes of the `std::array`s it will return from `division_prototype()` and can deduce the return type, hence our use of `auto`
 
